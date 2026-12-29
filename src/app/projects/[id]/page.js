@@ -1,48 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from '../../../components/Footer';
+import ProjectVideo from '../../../components/ProjectVideo';
+import { daftarKarya } from "@/data/projects";
 
-// 1. Data Proyek (Kita salin ke sini agar halaman detail tahu isinya)
-const daftarKarya = [
-  {
-    id: "cv-krama-samudra-berkat",
-    judul: "Company Profile - CV Krama Samudra Berkat",
-    kategori: "Freelance Project",
-    tech: "HTML, CSS, JavaScript, Bootstrap, Netlify, DomainNesia",
-    deskripsi: "Commissioned by a skipjack tuna export business, this project required a robust digital footprint to reach international B2B clients. Operating as an independent web developer, I took complete ownership of the project lifecycle—from initial concept and UI/UX design to final deployment. The primary objective was to deliver a highly responsive, professional, and fast-loading platform that accurately reflects the client's global business scale.",
-    tantangan: "As the sole developer managing the entire end-to-end process, my primary challenge was delivering a production-ready website under a tight deadline while navigating every technical decision independently. To ensure rapid development without sacrificing responsiveness, I strategically utilized Bootstrap alongside HTML, CSS, and JavaScript. I efficiently set up the deployment infrastructure via Netlify and configured custom domain routing through DomainNesia. Furthermore, I implemented foundational SEO best practices, which successfully elevated the client's global digital footprint and actively attracted B2B prospects from multiple countries.",
-    gambar: ["/globalfish_1.png", "/globalfish_2.png", "/globalfish_3.png"], // Ganti dengan nama file aslimu nanti
-    link: "https://globalfishid.com", // Hapus baris ini jika web sudah mati
-    github: "https://github.com/YosiaAmadeus/CV-Krama-Samudra-Berkat.git",   
-  },
-  {
-    id: "jakarta-virtual-tour",
-    judul: "Jakarta Virtual Tour",
-    kategori: "Work Project",
-    tech: "HTML, CSS, JavaScript, Pano2VR",
-    deskripsi: "Originally commissioned by the regional government to digitally promote the capital's infrastructure and tourism to the public and potential investors. Taking charge of nearly 70% of the core development, I engineered a high-fidelity, interactive 360-degree digital environment. The resulting platform exceeded initial expectations, leading it to be prominently showcased at the Jakarta Innovation Days 2025.",
-    tantangan: "Entrusted as the primary developer for this massive, high-stakes government project on my third day at the company, I faced the daunting challenge of immediately mastering a completely unfamiliar VR engine, 3DVista, while hitting aggressive development deadlines. I tackled this through a rapid, hands-on learning approach—directly applying newly learned mechanics into production builds daily. This allowed me to overcome the steep learning curve under intense pressure and deliver a platform of such high quality that it was unexpectedly selected to be showcased at Jakarta Innovation Days 2025, securing the 'Most Innovative Booth' award.",
-    gambar: ["/jakarta_1.png", "/jakarta_2.png", "/jakarta_3.png"], // Ganti dengan nama file aslimu nanti
-    link: "https://jakarta.govirtual.id/urban-tourism/", // Hapus baris ini jika web sudah mati
-    video: "/jakarta_vid.mp4",
-  },
-  {
-    id: "semarang-virtual-tour",
-    judul: "Semarang Virtual Tour",
-    kategori: "Work Project",
-    tech: "HTML, CSS, JavaScript, Pano2VR",
-    deskripsi: "Following the success of the Jakarta initiative, this web-based interactive experience was developed to digitally promote the tourism sector and highlight the iconic landmarks of Semarang. The platform demanded a highly engaging user interface and complex environmental routing to accurately represent the city's rich cultural heritage.",
-    tantangan: "Mid-development, the company transitioned its primary VR infrastructure to a more complex engine called Pano2VR, challenging me to learn this advanced software from scratch while concurrently managing the final phases of the Jakarta 3DVista project. I successfully navigated this intense context-switching between two entirely different VR ecosystems by rapidly adapting to Pano2VR's mechanics, maintaining a steady development momentum that ensured the Semarang virtual tour was delivered with high-quality interactivity without ever sacrificing the ongoing Jakarta deployment.",
-    gambar: ["/semarang_1.png", "/semarang_2.png", "/semarang_3.png"], // Ganti dengan nama file aslimu nanti
-    link: "https://semarang.govirtual.id/lawangsewu/index.html#", // Hapus baris ini jika web sudah mati
-    video: "/semarang_vid.mp4",
-  }
-];
 
-// 2. Fungsi Utama Halaman Dinamis
+// Fungsi Utama Halaman Dinamis
 export default async function ProjectDetail({ params }) {
   const resolvedParams = await params;
-  const project = daftarKarya.find((karya) => karya.id.toString() === resolvedParams.id);
+  const project = daftarKarya.find((karya) => karya.id === resolvedParams.id);
 
   if (!project) {
     notFound();
@@ -98,16 +64,8 @@ export default async function ProjectDetail({ params }) {
           
           {/* Render Video Pertama (Jika Ada) */}
           {project.video && (
-            <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-gray-900 aspect-video relative group">
-              <video 
-                src={project.video} 
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-              />
-            </div>
+            // Efek loading + tinggi mengikuti rasio asli video (lihat components/ProjectVideo.jsx)
+            <ProjectVideo src={project.video} title={`${project.judul} demo video`} />
           )}
 
           {/* Render Foto (Bisa 1 atau banyak) */}
@@ -133,12 +91,12 @@ export default async function ProjectDetail({ params }) {
         {/* Konten Utama (Overview & Challenges) */}
         <article className="prose prose-lg max-w-none text-gray-600 animate-fade-in-up delay-300">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Overview</h2>
-          <p className="mb-10 leading-relaxed text-xl">
+          <p className="mb-10 leading-relaxed text-xl whitespace-pre-line">
             {project.deskripsi}
           </p>
 
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Challenges & Solutions</h2>
-          <p className="leading-relaxed text-lg bg-gray-100 p-8 rounded-3xl">
+          <p className="leading-relaxed text-lg bg-gray-100 p-8 rounded-3xl whitespace-pre-line">
             {project.tantangan}
           </p>
         </article>

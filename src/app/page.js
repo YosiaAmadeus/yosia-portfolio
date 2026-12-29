@@ -2,30 +2,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import Footer from '../components/Footer';
+import { daftarKarya, daftarKategori } from "@/data/projects";
   
-const daftarKarya = [
-  {
-    id: "cv-krama-samudra-berkat",
-    judul: "Company Profile - CV Krama Samudra Berkat",
-    kategori: "Freelance Project",
-    tech: "HTML, CSS, JavaScript, Bootstrap, Netlify, DomainNesia",
-    deskripsi: "A responsive company profile website designed to establish a strong digital presence for a professional client, encompassing full UI development, domain integration, and end-to-end deployment."
-  },
-  {
-    id: "jakarta-virtual-tour",
-    judul: "Jakarta Virtual Tour",
-    kategori: "Work Project",
-    tech: "HTML, CSS, JavaScript, 3DVista",
-    deskripsi: "An immersive 360-degree interactive virtual tour platform exploring Jakarta. This project was awarded the 'Most Innovative Booth' at Jakarta Innovation Days 2025."
-  },
-  {
-    id: "semarang-virtual-tour",
-    judul: "Semarang Virtual Tour",
-    kategori: "Work Project",
-    tech: "HTML, CSS, JavaScript, Pano2VR",
-    deskripsi: "An interactive web-based virtual tour experience designed to promote tourism and showcase the iconic landmarks of Semarang city."
-  }
-];
 
 export default function Home() {
 
@@ -34,7 +12,6 @@ export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState("idle"); // State baru untuk animasi form
 
-  const daftarKategori = ["All", "Freelance Project", "Work Project"];
   const karyaDisaring = filterAktif === "All" ? daftarKarya : daftarKarya.filter((karya) => filterAktif === karya.kategori)
   
   // --- FUNGSI SUBMIT FORM ---
@@ -144,9 +121,9 @@ export default function Home() {
                 <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">Tech Stack</p>
                 <div className="hidden lg:block w-12 h-[2px] bg-gray-200"></div>
                 <div className="flex flex-wrap justify-center gap-3 text-gray-600 text-sm font-medium">
-                  <span className="px-3 py-1 bg-gray-100 rounded-full">JavaScript</span>
                   <span className="px-3 py-1 bg-gray-100 rounded-full">ReactJS</span>
                   <span className="px-3 py-1 bg-gray-100 rounded-full">Next.js</span>
+                  <span className="px-3 py-1 bg-gray-100 rounded-full">Laravel</span>
                   <span className="px-3 py-1 bg-gray-100 rounded-full">Tailwind CSS</span>
                   <span className="px-3 py-1 bg-gray-100 rounded-full">SQL</span>
                 </div>
@@ -171,8 +148,8 @@ export default function Home() {
         <section id="about" className="mb-32 scroll-mt-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             
-            {/* Kolom Kiri: Cerita & CV */}
-            <div>
+            {/* Kolom Kiri: Cerita & CV (sticky di desktop supaya tidak ada ruang kosong di samping Experience) */}
+            <div className="lg:sticky lg:top-32 lg:self-start">
               <h2 className="text-3xl font-bold tracking-tight mb-6">About Me</h2>
               <div className="space-y-4 text-gray-600 leading-relaxed mb-8">
                 <p>
@@ -195,18 +172,18 @@ export default function Home() {
               <h2 className="text-3xl font-bold tracking-tight mb-8">Experience</h2>
               
               <div className="space-y-8 border-l-2 border-gray-100 ml-3 pl-6">
-                
-                {/* Item Timeline 1 */}
+
+                {/* Item Timeline 0 */}
                 <div className="relative">
                   <span className="absolute -left-[35px] top-1 w-4 h-4 bg-gray-900 rounded-full border-4 border-white"></span>
-                  <h3 className="text-xl font-bold text-gray-900">Freelance Web Developer</h3>
-                  <p className="text-sm text-blue-600 font-semibold mb-2">Independent / Clients &bull; 2025 - Present</p>
+                  <h3 className="text-xl font-bold text-gray-900">Web Programmer Executive</h3>
+                  <p className="text-sm text-blue-600 font-semibold mb-2">GF Culinary &bull; Sep 2026 - Present</p>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Developing and deploying custom websites, as well as providing ongoing maintenance, domain integration, and hosting management.
+                    Built and maintain a full-stack IT Asset & Inventory Management System for the head office and 50+ outlets across 23 companies of a 25-brand culinary group. Digitized the end-to-end asset lifecycle in one system, from annual budgeting and purchase requests, assignment, loans, transfers, maintenance with vendor tracking, and disposal. Developed an AI Agent with OpenAI function calling (28 tools) that lets staff search and act on asset data in plain language, and automated the workflow with queued email notifications, daily reminders, HRIS integration and QR/barcode asset tracking.
                   </p>
                 </div>
 
-                {/* Item Timeline 2 */}
+                {/* Item Timeline 1 */}
                 <div className="relative">
                   <span className="absolute -left-[35px] top-1 w-4 h-4 bg-gray-900 rounded-full border-4 border-white"></span>
                   <h3 className="text-xl font-bold text-gray-900">Frontend Web Developer</h3>
@@ -216,7 +193,7 @@ export default function Home() {
                     </p>
                 </div>
 
-                {/* Item Timeline 3 */}
+                {/* Item Timeline 2 */}
                 <div className="relative">
                   <span className="absolute -left-[35px] top-1 w-4 h-4 bg-gray-900 rounded-full border-4 border-white"></span>
                   <h3 className="text-xl font-bold text-gray-900">IT Developer Intern</h3>
@@ -255,7 +232,7 @@ export default function Home() {
                   </span>
                   <h2 className="text-xl font-bold mb-2 leading-tight">{karya.judul}</h2>
                   <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-                    {karya.deskripsi}
+                    {karya.ringkasan}
                   </p>
                 </div>
                 
