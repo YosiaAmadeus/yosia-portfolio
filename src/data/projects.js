@@ -16,7 +16,7 @@ export const daftarKarya = [
     tantangan: "Because GRUV is built around my own playing, I had to define 100% of what I needed. That meant looking back at every frustration I have had as a drummer, on stage and in practice, and designing a solution for each one. Losing track of a song's structure became charts with spoken section cues. Scrambling between songs became setlists that move on by themselves with the right tempo and count-in. Struggling to practice along a recording became the BPM analyzer, with a click that either follows the recording or stays steady. A screen going dark or a stray touch in the middle of a song became Stage mode. Getting every detail right meant using GRUV myself, noticing what still felt off, and refining it again and again.\n\nOn the technical side, the hardest part was timing. A metronome that drifts even slightly is useless to a band, so I built the click on the Web Audio API with sample-based sound kits, scheduling every beat, spoken cue, and accent ahead of time on the audio clock rather than firing sounds straight from JavaScript timers. Making the spoken count-in fit every time signature, subdivision, and chart section took many rounds of fixes. The stage brought its own challenge: venues often have unreliable internet, so I turned GRUV into a Progressive Web App that caches every page and works offline, never reloads mid-song when the connection comes back, keeps the screen awake while playing, and makes the click loud enough to cut through a full band mix.",
     gambar: ["/gruv_1.png", "/gruv_2.png", "/gruv_3.png"],
     video: "/gruv_vid.mp4",
-    link: "https://gruv-live.netlify.app/",
+    link: "https://gruv.web.id",
   },
   {
     id: "cv-krama-samudra-berkat",
